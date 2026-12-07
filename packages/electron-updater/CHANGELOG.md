@@ -1,5 +1,16 @@
 ## 7.0.0-alpha.13
 
+## 7.0.0-alpha.17
+### Major Changes
+
+- Fix(updater)!: with `pkexec` or `sudo`, and in an app that runs as root, a deb, rpm or pacman update is installed by a short `/bin/sh` script that root runs: it copies the package into a new directory only root can use as `update.deb`, `update.rpm` or `update.pacman`, after the updater's package type, checks the copy's checksum and installs the copy. The polkit (pkexec) authentication dialog names `/bin/sh`, polkit or sudoers rules that name the package manager do not apply to the install (where `sudo` elevates the install, it asks for the password on the app's terminal), and the `apt-get` / `pacman` repair runs only after the package manager failed. See https://www.electron.build/docs/migration/v27-runtime-changes#linux-update-checked-copy _[`#10686`](https://github.com/electron-userland/electron-builder/pull/10686) [`9bb4b38`](https://github.com/electron-userland/electron-builder/commit/9bb4b385817d52dfff3ac41a51a96868b4258892)_
+- Fix(updater)!: gksudo, kdesudo and beesu are not used to install a deb, rpm or pacman update: `pkexec` elevates the install, else `sudo`, and both run the install of the copy that root checks. Where one of these helpers is installed and `pkexec` is not, `sudo` asks for the password on the app's terminal or, with classic sudo, through an askpass helper, and electron-updater logs a warning once per updater. See https://www.electron.build/docs/migration/v27-runtime-changes#linux-gksudo-kdesudo-and-beesu-are-not-used _[`#10686`](https://github.com/electron-userland/electron-builder/pull/10686) [`9bb4b38`](https://github.com/electron-userland/electron-builder/commit/9bb4b385817d52dfff3ac41a51a96868b4258892)_
+- Fix(updater)!: `sudo` runs each command of a deb, rpm or pacman update install with `-k`: it ignores the credentials it has cached and caches none, so where sudoers requires a password, it asks for it for every command. See https://www.electron.build/docs/migration/v27-runtime-changes#linux-update-checked-copy _[`#10686`](https://github.com/electron-userland/electron-builder/pull/10686) [`9bb4b38`](https://github.com/electron-userland/electron-builder/commit/9bb4b385817d52dfff3ac41a51a96868b4258892)_
+
+### Patch Changes
+
+- Fix(updater): the install on quit gives the deb, rpm or pacman package manager a temp file as stderr and discards its stdout, rather than giving it pipes, so a package manager that is running when the app is killed is not stopped by SIGPIPE half way through the install _[`#10711`](https://github.com/electron-userland/electron-builder/pull/10711) [`a09debc`](https://github.com/electron-userland/electron-builder/commit/a09debc3246229a412b53d77d67c0bb9ff8bab82)_
+
 ## 7.0.0-alpha.16
 ### Minor Changes
 

@@ -1,5 +1,28 @@
 # app-builder-lib
 
+## 27.0.0-alpha.18
+### Major Changes
+
+- Fix(nsis)!: on Windows on ARM, a new per-machine installation by an NSIS installer for `arm64` without `x64` goes to `Program Files` instead of `Program Files (x86)` (an existing installation keeps its folder), and building such an installer with `perMachine: true` or `oneClick: false` warns once about it. See https://www.electron.build/docs/migration/v27-build-changes#nsis-arm64-per-machine-program-files _[`#10699`](https://github.com/electron-userland/electron-builder/pull/10699) [`86ffee8`](https://github.com/electron-userland/electron-builder/commit/86ffee83e27077bfd5aecc62d227faebbec9382d)_
+
+### Patch Changes
+
+- Fix: keep installed peerDependencies of production dependencies when collecting node_modules (#10642). Peers that are not installed, optional peers, and peers that are devDependencies of the app (including its workspace root or project dir) or ignored production dependencies (e.g. `electron`) are still left out. _[`#10680`](https://github.com/electron-userland/electron-builder/pull/10680) [`f7815ba`](https://github.com/electron-userland/electron-builder/commit/f7815bab0f02f5e5b4c7149abac438086c34d5f7)_
+- Fix(deps): require tar ^8.0.2 [security] _[`#10703`](https://github.com/electron-userland/electron-builder/pull/10703) [`77357aa`](https://github.com/electron-userland/electron-builder/commit/77357aa1357e1bd918d381b7d9eaa689cc45ed0f)_
+
+<details><summary>Updated 2 dependencies</summary>
+
+<small>
+
+
+
+</small>
+
+- `dmg-builder@27.0.0-alpha.18`
+- `electron-builder-squirrel-windows@27.0.0-alpha.18`
+
+</details>
+
 ## 27.0.0-alpha.17
 ### Patch Changes
 

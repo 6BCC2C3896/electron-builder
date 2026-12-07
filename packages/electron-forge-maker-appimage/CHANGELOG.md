@@ -1,5 +1,21 @@
 # electron-forge-maker-appimage
 
+## 27.0.0-alpha.18
+### Patch Changes
+
+
+<details><summary>Updated 1 dependency</summary>
+
+<small>
+
+[`86ffee8`](https://github.com/electron-userland/electron-builder/commit/86ffee83e27077bfd5aecc62d227faebbec9382d) [`f7815ba`](https://github.com/electron-userland/electron-builder/commit/f7815bab0f02f5e5b4c7149abac438086c34d5f7) [`77357aa`](https://github.com/electron-userland/electron-builder/commit/77357aa1357e1bd918d381b7d9eaa689cc45ed0f)
+
+</small>
+
+- `app-builder-lib@27.0.0-alpha.18`
+
+</details>
+
 ## 27.0.0-alpha.17
 ### Patch Changes
 
